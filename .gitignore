@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+.vercel
+.env*
+# 参加者の名前や予想が入るデータは載せない
+backup/
+*.backup.json

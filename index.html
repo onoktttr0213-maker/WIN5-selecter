@@ -99,9 +99,9 @@ td .n{font-size:20px}
 .mx{table-layout:fixed;margin-bottom:8px}.mx th:first-child{width:22%}.mx th:last-child{width:13%}
 .mx td{font-size:20px;height:46px;line-height:1.1}.mx td:first-child{font-size:14px}.mx td.x{color:var(--line);font-size:16px}.mx td.y{color:var(--red);font-weight:900;background:var(--soft)}
 .mx tr.team td{border-bottom:2px solid var(--ink)}.mx tr.team td.y{font-size:14px}
-.win{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.win .w{width:34px;height:34px;font-size:23px}.win b{font-weight:900}.win small{font-size:14px;color:var(--sub);display:block}
-.win .r{text-align:right;font-size:14px;white-space:nowrap}.win .r b{display:block;font-size:16px}
+.wr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.wr .w{width:34px;height:34px;font-size:23px}.wr b{font-weight:900}.wr small{font-size:14px;color:var(--sub);display:block}
+.wr .r{text-align:right;font-size:14px;white-space:nowrap}.wr .r b{display:block;font-size:16px}
 .wins{margin-bottom:16px}
 .lock{padding:12px max(16px,calc((100vw - 1180px)/2));display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--soft);font-size:14px}
 .won{box-shadow:inset 4px 0 0 var(--red);padding-left:10px}.won b::after{content:"1着";color:var(--bg);background:var(--red);font-size:13px;border-radius:4px;padding:1px 6px;margin-left:8px}
@@ -289,7 +289,7 @@ function drawRes(){
   const pay=+R0.payout||0,P0=partE(ev);
   paint('res',`<h2>結果</h2><p class="big"><b class="${h.length?'hit':''}">${h.length===5?'WIN5 的中！':`5レース中${h.length}つ的中`}</b><span>${d.length<5?`${d.length}レース確定　`:''}${pay?`WIN5払戻 <b class="n" style="font-size:24px">${E(jpy(pay))}</b>${+R0.tickets?`（的中${Number(R0.tickets).toLocaleString()}票）`:''}`:'払戻金は未入力'}</span></p>
 <table class="mx"><thead><tr><th>1着馬</th>${L5.map(l=>`<th>${winE(ev,l)?chip(winE(ev,l),e.races[l].h.length):'―'}</th>`).join('')}<th>計</th></tr></thead><tbody><tr class="team"><td>買い目</td>${L5.map(l=>!winE(ev,l)?'<td class="x">―</td>':h.includes(l)?'<td class="y">的中</td>':'<td class="x">×</td>').join('')}<td class="n">${h.length}</td></tr>${P0.map(i=>{const v=L5.map(l=>winE(ev,l)?mark(i,l,winE(ev,l)):'');return [v.filter(Boolean).length,`<tr><td>${E(M[i].name)}</td>${v.map(x=>x?`<td class="y">${x}</td>`:'<td class="x">―</td>').join('')}<td class="n">${v.filter(Boolean).length}</td></tr>`]}).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join('')}</tbody></table>
-<div class="wins">${d.map(l=>{const w=winE(ev,l),x=R0.races[l],r=e.races[l],who=P0.filter(i=>mark(i,l,w));return `<div class="win">${chip(w,r.h.length)}<div><b>${E(r.h[w-1][0])}</b><small>WIN${l+1} ${E(r.t)}　${E(x.jockey||r.h[w-1][1])}</small></div><div class="r"><b>${+x.odds?(+x.odds).toFixed(1)+'倍':'―'}</b>${+x.pop?+x.pop+'番人気':''}</div><small style="grid-column:2/4">${who.length?'印：'+who.map(i=>E(M[i].name)+' '+mark(i,l,w)).join('、')+(h.includes(l)?'':'（買い目には入れず）'):h.includes(l)?'誰の印もなし。買い目で拾いました':'誰も印を付けていませんでした'}</small></div>`}).join('')}</div>${btn}`);
+<div class="wins">${d.map(l=>{const w=winE(ev,l),x=R0.races[l],r=e.races[l],who=P0.filter(i=>mark(i,l,w));return `<div class="wr">${chip(w,r.h.length)}<div><b>${E(r.h[w-1][0])}</b><small>WIN${l+1} ${E(r.t)}　${E(x.jockey||r.h[w-1][1])}</small></div><div class="r"><b>${+x.odds?(+x.odds).toFixed(1)+'倍':'―'}</b>${+x.pop?+x.pop+'番人気':''}</div><small style="grid-column:2/4">${who.length?'印：'+who.map(i=>E(M[i].name)+' '+mark(i,l,w)).join('、')+(h.includes(l)?'':'（買い目には入れず）'):h.includes(l)?'誰の印もなし。買い目で拾いました':'誰も印を付けていませんでした'}</small></div>`}).join('')}</div>${btn}`);
 }
 function drawEv(){
   drawRes();const lk=locked();$('lock').hidden=!lk||!W;

@@ -39,7 +39,7 @@ main{display:block}
 .leg small{font-size:13px;line-height:1.2;color:var(--sub)}
 .leg span.c{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .leg .w{width:26px;height:26px;font-size:18px}
-.leg .win{outline:3px solid var(--red);outline-offset:1px}
+.w.win{outline:3px solid var(--red);outline-offset:1px}
 .leg em{font-style:normal;font-size:13px;color:var(--red);font-weight:700}
 .sum{border-top:1.5px solid var(--line);padding:12px 14px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between}
 .sum .yen{font-size:40px;line-height:1}
@@ -104,7 +104,7 @@ td .n{font-size:20px}
 .wr .r{text-align:right;font-size:14px;white-space:nowrap}.wr .r b{display:block;font-size:16px}
 .wins{margin-bottom:16px}
 .lock{padding:12px max(16px,calc((100vw - 1180px)/2));display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--soft);font-size:14px}
-.won{box-shadow:inset 4px 0 0 var(--red);padding-left:10px}.won b::after{content:"1着";color:var(--bg);background:var(--red);font-size:13px;border-radius:4px;padding:1px 6px;margin-left:8px}
+.won b::after{content:"1着";color:var(--bg);background:var(--red);font-size:13px;border-radius:4px;padding:1px 6px;margin-left:8px}
 @media(min-width:900px){.wins{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}}
 </style>
 <section class="res" id="res" hidden></section>
@@ -310,7 +310,7 @@ function drawEv(){
   e.races.forEach((r,l)=>{const N=r.h.length,on=nums(l),mx=maxV(l);
     $('rT'+l).textContent=`${r.t} ${r.name}`;$('rS'+l).textContent=`WIN${l+1}　${r.time?r.time+'発走　':''}${r.cond||''}　${N}頭`;
     paint('pv'+l,mx?'<span>票数で選ぶ</span>'+Array.from({length:Math.min(mx,5)},(_,i)=>{const t=mx-i;return `<button id="v${l}-${t}" data-v="${t}" data-l="${l}" ${W&&!lk?'':'disabled'}>${t}票${t<mx?'以上':''}（${byVote(l,t).length}頭）</button>`}).join(''):'<span>印が付くと、票数で買い目を選べます</span>');
-    paint('list'+l,!N?`<p style="margin:14px 0">出馬表がまだ入っていません。</p>${W?`<button class="go" id="add${l}" data-ed="1">出馬表を入れる</button>`:''}`:r.h.map((h,i)=>{const n=i+1,k=mark(cur,l,n),sel=on.includes(n),v=votes(l,n);return `<div class="h ${sel?'on':''} ${winE(ev,l)===n?'won':''}">${chip(n,N)}<div><b>${E(h[0])}</b><small>${E(h[1])}</small>${v?` <span class="vote">${v}票</span>`:''}<div class="tags">${MI.filter(x=>mark(x,l,n)).map(x=>`<span><i>${mark(x,l,n)}</i>${E(M[x].name)}</span>`).join('')}</div></div><button class="mk ${k?'':'no'}" id="k${l}-${n}" data-l="${l}" data-k="${n}" ${lk?'disabled':''} aria-label="${n}番 ${E(h[0])}の印 ${k||'なし'}">${k||'―'}</button><button class="buy" id="b${l}-${n}" data-l="${l}" data-b="${n}" aria-pressed="${sel}" ${W&&!lk?'':'disabled'} aria-label="${n}番 ${E(h[0])}を買い目に入れる">${sel?'✓選択':'買う'}</button></div>`}).join(''));
+    paint('list'+l,!N?`<p style="margin:14px 0">出馬表がまだ入っていません。</p>${W?`<button class="go" id="add${l}" data-ed="1">出馬表を入れる</button>`:''}`:r.h.map((h,i)=>{const n=i+1,k=mark(cur,l,n),sel=on.includes(n),v=votes(l,n);return `<div class="h ${sel?'on':''} ${winE(ev,l)===n?'won':''}">${chip(n,N,winE(ev,l)===n?'win':'')}<div><b>${E(h[0])}</b><small>${E(h[1])}</small>${v?` <span class="vote">${v}票</span>`:''}<div class="tags">${MI.filter(x=>mark(x,l,n)).map(x=>`<span><i>${mark(x,l,n)}</i>${E(M[x].name)}</span>`).join('')}</div></div><button class="mk ${k?'':'no'}" id="k${l}-${n}" data-l="${l}" data-k="${n}" ${lk?'disabled':''} aria-label="${n}番 ${E(h[0])}の印 ${k||'なし'}">${k||'―'}</button><button class="buy" id="b${l}-${n}" data-l="${l}" data-b="${n}" aria-pressed="${sel}" ${W&&!lk?'':'disabled'} aria-label="${n}番 ${E(h[0])}を買い目に入れる">${sel?'✓選択':'買う'}</button></div>`}).join(''));
     paint('notes'+l,MI.filter(k=>k!==cur&&pick(k).notes?.[l]).map(k=>`<p><b>${E(M[k].name)}</b>　${E(pick(k).notes[l])}</p>`).join(''));
     if(document.activeElement!==$('note'+l))$('note'+l).value=pick(cur).notes?.[l]||'';
     $('note'+l).disabled=lk;});
